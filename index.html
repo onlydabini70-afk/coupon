@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오사방 WPL 쿠폰 자판기</title>
+<meta name="description" content="한 사람당 한 장! 버튼 누르고 WPL 쿠폰 받아 가세요">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오사방 WPL 쿠폰 자판기">
+<meta property="og:description" content="한 사람당 한 장! 버튼 누르고 WPL 쿠폰 받아 가세요">
+<meta property="og:image" content="https://onlydabini70-afk.github.io/coupon/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#FFF3DC">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#151515; --cream:#FFF3DC; --sky:#7EC3E6; --sky2:#B9E0F3; --skyd:#3E8FC2;
+  --or:#F4A533; --or2:#FFC560; --ord:#D97E16; --red:#E5483A; --paper:#FFFDF7;
+  --disp:'Black Han Sans','Pretendard',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color:var(--ink); background-color:var(--cream);
+  background-image:repeating-linear-gradient(-45deg,rgba(126,195,230,.17) 0 14px,transparent 14px 36px);
+  min-height:100vh; overflow-x:hidden;
+}
+.wrap{max-width:440px;margin:0 auto;padding:14px 18px 44px}
+.demo{position:sticky;top:8px;z-index:30;margin:0 auto 6px;width:max-content;max-width:100%;
+  background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:99px;
+  box-shadow:3px 3px 0 var(--or);display:none;cursor:pointer}
+.demo b{color:var(--or2)}
+.logo{display:block;width:60%;max-width:250px;height:auto;margin:2px auto 0;filter:drop-shadow(0 4px 0 rgba(0,0,0,.08));
+  animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-1deg)}}
+.tag{text-align:center;font-weight:800;font-size:14px;margin:8px 0 0;letter-spacing:-.2px}
+.tag span{background:var(--ink);color:var(--or2);padding:3px 9px;border-radius:6px;margin:0 2px}
+
+/* ---------- 자판기 ---------- */
+.machine{position:relative;margin:40px 4px 34px;padding:0 16px 0;border:4px solid var(--ink);border-radius:28px;
+  background-color:#fff;background-image:repeating-linear-gradient(-58deg,var(--sky2) 0 13px,#fff 13px 30px);
+  box-shadow:8px 8px 0 var(--ink)}
+.machine::before,.machine::after{content:"";position:absolute;bottom:-18px;width:44px;height:14px;background:var(--ink);border-radius:0 0 8px 8px}
+.machine::before{left:34px}.machine::after{right:34px}
+.machine.shake{animation:shake .32s linear infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.2deg) translateX(-2px)}75%{transform:rotate(1.2deg) translateX(2px)}}
+
+.sign{position:relative;margin:-30px -10px 26px;background:var(--or);border:4px solid var(--ink);border-radius:18px;
+  padding:16px 10px 12px;text-align:center;box-shadow:inset 0 -7px 0 rgba(0,0,0,.13)}
+.sign h1{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(30px,9.4vw,40px);line-height:1;color:#fff;
+  letter-spacing:.5px;text-shadow:3px 3px 0 var(--ink);-webkit-text-stroke:1.6px var(--ink);paint-order:stroke fill}
+.sign small{display:block;margin-top:7px;font-weight:800;font-size:12.5px;color:var(--ink);letter-spacing:2.5px}
+.bulbs{position:absolute;left:14px;right:14px;top:6px;display:flex;justify-content:space-between}
+.bulbs i{width:7px;height:7px;border-radius:50%;background:#FFF1C9;box-shadow:0 0 6px #fff;animation:blink 1.2s infinite}
+.bulbs i:nth-child(2n){animation-delay:.6s}
+@keyframes blink{50%{background:#C9761A;box-shadow:none}}
+.drips{position:absolute;left:12px;right:12px;top:calc(100% - 4px);height:46px;width:calc(100% - 24px);overflow:visible;pointer-events:none}
+
+.glass{position:relative;border:4px solid var(--ink);border-radius:18px;padding:12px 10px 6px;
+  background:linear-gradient(165deg,#F2FAFE 0%,#D3ECF8 60%,#BFE2F4 100%);overflow:hidden}
+.glass::after{content:"";position:absolute;top:-40%;left:-34%;width:36%;height:180%;background:rgba(255,255,255,.4);
+  transform:rotate(28deg);pointer-events:none}
+.rows{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 9px}
+.slot{height:58px;display:flex;align-items:flex-end;justify-content:center;border-bottom:4px solid var(--ink);position:relative}
+.slot::after{content:"";position:absolute;left:4px;right:4px;bottom:-3px;height:6px;
+  background:repeating-linear-gradient(90deg,#8a9aa3 0 3px,transparent 3px 7px);border-radius:3px}
+.tk{width:92%;height:44px;margin-bottom:5px;border:3px solid var(--ink);border-radius:7px;background:var(--or);
+  display:grid;place-items:center;font-family:var(--disp);font-size:14px;color:#fff;text-shadow:1.5px 1.5px 0 var(--ink);
+  transform:rotate(var(--r,0deg));transition:transform .2s;position:relative;
+  -webkit-mask:radial-gradient(circle 5px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 5px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.tk.alt{background:var(--sky)}
+.tk.fall{animation:fall .75s cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes fall{to{transform:translateY(240px) rotate(40deg);opacity:0}}
+.stamp{position:absolute;inset:0;display:none;place-items:center;z-index:3;background:rgba(255,255,255,.35)}
+.stamp div{transform:rotate(-12deg);border:5px solid var(--red);color:var(--red);border-radius:14px;padding:6px 16px 8px;
+  text-align:center;background:rgba(255,253,247,.9);box-shadow:4px 4px 0 rgba(0,0,0,.15)}
+.stamp b{display:block;font-family:var(--disp);font-weight:400;font-size:42px;line-height:1.05}
+.stamp span{font-weight:800;font-size:14px}
+.stamp.rest div{border-color:var(--ink);color:var(--ink)}
+.glass.out .stamp{display:grid}
+
+.lcdrow{display:flex;gap:10px;margin:14px 0 0;align-items:stretch}
+.lcd{flex:1;background:#1B1B1B;border:4px solid var(--ink);border-radius:14px;padding:8px 14px;display:flex;align-items:center;
+  justify-content:space-between;box-shadow:inset 0 0 0 2px #333}
+.lcd label{color:#FFD9A0;font-weight:800;font-size:13.5px;line-height:1.25}
+.lcd output{font-family:ui-monospace,'Consolas','Menlo',monospace;font-weight:800;font-size:34px;color:var(--or2);
+  letter-spacing:3px;text-shadow:0 0 10px rgba(255,170,40,.8)}
+.lcd output small{font-size:15px;letter-spacing:0;margin-left:3px}
+.coin{width:62px;border:4px solid var(--ink);border-radius:14px;background:#E8E3D6;display:grid;place-items:center;position:relative}
+.coin::before{content:"";width:8px;height:30px;border-radius:5px;background:var(--ink);box-shadow:0 0 0 3px #bdb6a6}
+.coin::after{content:"한 장";position:absolute;bottom:3px;font-size:10px;font-weight:900;color:#6b6457}
+
+.form{margin-top:14px;display:grid;gap:10px}
+.field label{display:block;font-weight:900;font-size:14px;margin:0 0 5px 3px}
+.field label em{font-style:normal;font-weight:700;color:#5d5d5d;font-size:12.5px;margin-left:4px}
+.field input{width:100%;font:inherit;font-size:17px;font-weight:700;padding:13px 14px;border:3px solid var(--ink);border-radius:13px;
+  background:var(--paper);outline:none;box-shadow:3px 3px 0 rgba(0,0,0,.18);color:var(--ink)}
+.field input::placeholder{color:#a19a8c;font-weight:600}
+.field input:focus{box-shadow:0 0 0 4px rgba(244,165,51,.55);background:#fff}
+.pull{margin-top:6px;width:100%;font-family:var(--disp);font-size:31px;font-weight:400;color:#fff;letter-spacing:1px;
+  text-shadow:2.5px 2.5px 0 var(--ink);-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;
+  background:linear-gradient(180deg,var(--or2),var(--or) 55%,var(--ord));border:4px solid var(--ink);border-radius:18px;
+  box-shadow:0 7px 0 var(--ink);padding:13px 10px 12px;cursor:pointer;transition:transform .06s,box-shadow .06s;position:relative}
+.pull:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.pull:disabled{background:#CFC8B8;cursor:default}
+.pull .spin{display:none}
+.busy .pull .txt{display:none}.busy .pull .spin{display:inline}
+.again{display:none;margin:12px auto 0;background:none;border:0;font:inherit;font-weight:800;font-size:14.5px;color:var(--ink);
+  text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.msg{display:none;margin-top:14px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:11px 13px 11px 15px;
+  font-weight:700;font-size:14.5px;line-height:1.5;box-shadow:4px 4px 0 rgba(0,0,0,.2);position:relative}
+.msg::before{content:"";position:absolute;left:-3px;top:-3px;bottom:-3px;width:9px;border-radius:14px 0 0 14px;background:var(--skyd);border:3px solid var(--ink);border-right:0}
+.msg.err::before{background:var(--red)}
+.msg.show{display:block;animation:pop .25s ease-out}
+
+.tray{margin:18px -4px 0;height:78px;background:#1E1E1E;border:4px solid var(--ink);border-radius:16px;position:relative;overflow:hidden}
+.tray .flap{position:absolute;left:16px;right:16px;top:10px;height:44px;border-radius:9px;background:linear-gradient(#383838,#1a1a1a);
+  border:3px solid #4a4a4a;transform-origin:top;z-index:2;transition:transform .25s}
+.tray.open .flap{transform:perspective(200px) rotateX(55deg)}
+.tray .lbl{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:11px;font-weight:900;color:#8c8c8c;letter-spacing:3px;z-index:3}
+.tray .drop{position:absolute;left:50%;top:-60px;width:90px;height:46px;margin-left:-45px;border:3px solid var(--ink);border-radius:7px;
+  background:var(--or);z-index:1;display:grid;place-items:center;font-family:var(--disp);color:#fff;text-shadow:1.5px 1.5px 0 var(--ink);opacity:0}
+.tray.got .drop{animation:intray .55s cubic-bezier(.3,1.4,.6,1) forwards}
+@keyframes intray{0%{top:-60px;opacity:1}100%{top:14px;opacity:1;transform:rotate(-6deg)}}
+.base{height:24px;margin:16px -16px 0;border-top:4px solid var(--ink);border-radius:0 0 24px 24px;
+  background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/24px 24px}
+
+/* ---------- 안내 ---------- */
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:16px 16px 14px;box-shadow:6px 6px 0 var(--ink);margin-top:6px}
+.card h2{margin:0 0 10px;font-family:var(--disp);font-weight:400;font-size:22px}
+.card h2 span{color:var(--ord)}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;line-height:1.45}
+.steps li b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--sky);border:2.5px solid var(--ink);display:grid;place-items:center;
+  font-weight:900;font-size:13px}
+.steps li strong{font-weight:900}
+.foot{text-align:center;margin-top:26px;font-size:12.5px;font-weight:700;color:#6d6658;line-height:1.7}
+.foot img{width:92px;height:auto;opacity:.9;display:block;margin:0 auto 4px}
+
+/* ---------- 쿠폰 창 ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(21,21,21,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  display:none;place-items:center;padding:18px}
+.ov.show{display:grid}
+.ticket{width:min(380px,100%);border:4px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;
+  animation:pop .45s cubic-bezier(.3,1.5,.6,1);background:var(--paper)}
+@keyframes pop{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
+.t-top{background:var(--or);padding:16px 18px 18px;position:relative;text-align:center;
+  background-image:repeating-linear-gradient(-58deg,rgba(255,255,255,.16) 0 12px,transparent 12px 28px)}
+.t-top .brand{font-weight:900;font-size:12px;letter-spacing:2.5px}
+.t-top h3{margin:6px 0 0;font-family:var(--disp);font-weight:400;font-size:34px;color:#fff;text-shadow:3px 3px 0 var(--ink);
+  -webkit-text-stroke:1.4px var(--ink);paint-order:stroke fill;line-height:1.1}
+.perf{height:0;border-top:4px dashed var(--ink);position:relative}
+.perf::before,.perf::after{content:"";position:absolute;top:-15px;width:26px;height:26px;border-radius:50%;background:var(--ink)}
+.perf::before{left:-15px}.perf::after{right:-15px}
+.t-body{padding:18px 18px 16px}
+.t-body .k{font-size:12.5px;font-weight:900;color:#6d6658;letter-spacing:1px}
+.code{margin:6px 0 10px;font-family:ui-monospace,'Consolas','Menlo',monospace;font-weight:800;font-size:clamp(20px,6.6vw,27px);
+  letter-spacing:1.5px;text-align:center;word-break:break-all;padding:14px 10px;background:#fff;border:3px dashed var(--ink);border-radius:12px;
+  -webkit-user-select:all;user-select:all}
+.who{font-size:13.5px;font-weight:700;color:#4d473d;text-align:center}
+.btns{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:14px}
+.btns button{font:inherit;font-weight:900;font-size:16.5px;padding:13px 8px;border:3px solid var(--ink);border-radius:13px;cursor:pointer;
+  box-shadow:0 5px 0 var(--ink);background:#fff;color:var(--ink)}
+.btns button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btns .cp{background:var(--or)}
+.btns .cp.done{background:#8FD18B}
+.tip{margin:14px 0 0;padding:10px 12px;background:#EEF7FC;border:2.5px solid var(--ink);border-radius:12px;font-size:13.5px;font-weight:600;line-height:1.55}
+.tip b{font-weight:900}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:60;border:2px solid var(--ink);pointer-events:none;animation:conf linear forwards}
+@keyframes conf{to{transform:translateY(110vh) rotate(var(--rot));}}
+@media (max-width:360px){.wrap{padding:12px 12px 40px}.machine{padding:0 12px}.sign{margin-left:-8px;margin-right:-8px}.base{margin-left:-12px;margin-right:-12px}.rows{gap:9px 7px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo" id="demo" title="눌러서 시험판 처음으로">시험판 · <b>TEST-</b> 번호는 진짜 쿠폰 아님</div>
+  <img class="logo" src="logo.png" alt="OVERLAY HUNTER 오사방" width="660" height="408">
+  <p class="tag"><span>오사방</span> 카톡방 멤버 전용 · 한 사람당 한 장</p>
+
+  <div class="machine" id="machine">
+    <div class="sign">
+      <div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1>WPL 쿠폰 자판기</h1>
+      <small>OVERLAY HUNTER · 오사방</small>
+      <svg class="drips" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#F4A533" stroke="#151515" stroke-width="4" stroke-linejoin="round">
+          <path d="M34,0 V22 a9,9 0 0 0 18,0 V0"/>
+          <path d="M112,0 V12 a8,8 0 0 0 16,0 V0"/>
+          <path d="M214,0 V32 a9.5,9.5 0 0 0 19,0 V0"/>
+          <path d="M300,0 V16 a8,8 0 0 0 16,0 V0"/>
+          <path d="M356,0 V26 a9,9 0 0 0 18,0 V0"/>
+        </g>
+        <g fill="#fff"><ellipse cx="40" cy="22" rx="2.4" ry="3.4"/><ellipse cx="220" cy="32" rx="2.6" ry="3.6"/><ellipse cx="362" cy="26" rx="2.4" ry="3.4"/></g>
+      </svg>
+    </div>
+
+    <div class="glass" id="glass">
+      <div class="rows" id="rows"></div>
+      <div class="stamp" id="stamp"><div><b id="stampB">SOLD OUT</b><span id="stampS">쿠폰이 다 떨어졌어요</span></div></div>
+    </div>
+
+    <div class="lcdrow">
+      <div class="lcd"><label>남은<br>쿠폰</label><output id="left">···</output></div>
+      <div class="coin" aria-hidden="true"></div>
+    </div>
+
+    <form class="form" id="form" autocomplete="off" novalidate>
+      <div class="field"><label for="wpl">WPL 닉네임 <em>게임 속 닉네임 그대로</em></label>
+        <input id="wpl" maxlength="20" placeholder="예) 오사방응3" enterkeyhint="next"></div>
+      <div class="field"><label for="kakao">카톡방 닉네임 <em>오사방 카톡방에서 쓰는 이름</em></label>
+        <input id="kakao" maxlength="20" placeholder="예) 응3" enterkeyhint="go"></div>
+      <button class="pull" id="pull" type="submit"><span class="txt">쿠폰 뽑기!</span><span class="spin">덜컹덜컹…</span></button>
+      <button class="again" id="again" type="button">내 쿠폰 다시 보기</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+
+    <div class="tray" id="tray"><div class="drop">WPL</div><div class="flap"></div><div class="lbl">꺼내는 곳 ▼ PUSH</div></div>
+    <div class="base"></div>
+  </div>
+
+  <div class="card">
+    <h2>쿠폰 받는 법 <span>3초</span></h2>
+    <ol class="steps">
+      <li><b>1</b><span><strong>WPL 닉네임</strong>이랑 <strong>카톡방 닉네임</strong> 적고 <strong>쿠폰 뽑기</strong></span></li>
+      <li><b>2</b><span>나온 번호 <strong>복사</strong> → WPL 앱 쿠폰 입력 칸에 붙여 넣기</span></li>
+      <li><b>3</b><span><strong>한 사람(WPL 닉네임)당 한 장</strong>, 같은 폰으로도 한 번만 받아요</span></li>
+    </ol>
+  </div>
+
+  <div class="foot">
+    <img src="logo.png" alt="">
+    오버레이 사냥꾼 · 오사방<br>궁금한 건 오사방 카톡방에 물어봐 주세요
+  </div>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="ticket" id="ticket">
+    <div class="t-top"><div class="brand">OVERLAY HUNTER × WPL</div><h3 id="tTitle">쿠폰 나왔어요!</h3></div>
+    <div class="perf"></div>
+    <div class="t-body">
+      <div class="k">쿠폰 번호</div>
+      <div class="code" id="code">-</div>
+      <div class="who" id="who"></div>
+      <div class="btns"><button class="cp" id="copy" type="button">번호 복사</button><button id="close" type="button">닫기</button></div>
+      <div class="tip"><b>WPL 앱</b> 쿠폰 입력 칸에 붙여 넣으세요.<br>혹시 모르니 <b>이 화면 캡처</b>해 두세요.</div>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="api.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.getElementById(s); };
+  var st = { left: null, open: true, busy: false };
+  var SHOW = 8;
+
+  function devId() {
+    var d = null;
+    try { d = localStorage.getItem('ohc_dev'); } catch (e) {}
+    if (!d) {
+      d = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+      try { localStorage.setItem('ohc_dev', d); } catch (e) {}
+    }
+    return d;
+  }
+  function mine(v) {
+    try {
+      if (v) localStorage.setItem('ohc_mine', JSON.stringify(v));
+      else { var s = localStorage.getItem('ohc_mine'); return s ? JSON.parse(s) : null; }
+    } catch (e) { return null; }
+  }
+
+  function drawStock() {
+    var rows = $('rows'), n = st.left == null ? SHOW : Math.min(st.left, SHOW), h = '';
+    for (var i = 0; i < SHOW; i++) {
+      var r = ((i * 37) % 9 - 4) * 1.1;
+      h += '<div class="slot">' + (i < n ? '<div class="tk' + (i % 3 === 1 ? ' alt' : '') + '" style="--r:' + r.toFixed(1) + 'deg">WPL</div>' : '') + '</div>';
+    }
+    rows.innerHTML = h;
+    $('left').innerHTML = st.left == null ? '···' : String(st.left).padStart(st.left > 999 ? 4 : 3, '0') + '<small>장</small>';
+    var out = st.left === 0 || !st.open;
+    $('glass').classList.toggle('out', out);
+    $('stamp').classList.toggle('rest', st.left !== 0 && !st.open);
+    $('stampB').textContent = st.left === 0 ? 'SOLD OUT' : '쉬는 중';
+    $('stampS').textContent = st.left === 0 ? '쿠폰이 다 떨어졌어요' : '카톡방 공지 뒤에 열려요';
+    $('pull').disabled = out;
+  }
+
+  function say(text, err) {
+    var m = $('msg');
+    m.className = 'msg' + (err ? ' err' : '');
+    m.innerHTML = text;
+    void m.offsetWidth;
+    m.classList.add('show');
+  }
+  function hush() { $('msg').className = 'msg'; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function refresh() {
+    return API.call({ a: 'status' }).then(function (r) {
+      if (r && r.ok) { st.left = r.left; st.open = r.open; drawStock(); }
+    }).catch(function () {
+      $('left').textContent = '- -';
+      say('자판기 연결이 잠깐 안 돼요. 조금 뒤 새로고침해 주세요.', true);
+    });
+  }
+
+  function confetti() {
+    var cs = ['#F4A533', '#7EC3E6', '#fff', '#FFC560', '#151515'];
+    for (var i = 0; i < 46; i++) {
+      var d = document.createElement('i');
+      d.className = 'conf';
+      d.style.left = (Math.random() * 100) + 'vw';
+      d.style.background = cs[i % cs.length];
+      d.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      d.style.animationDuration = (1.3 + Math.random() * 1.3) + 's';
+      d.style.animationDelay = (Math.random() * .35) + 's';
+      d.style.width = (7 + Math.random() * 7) + 'px';
+      document.body.appendChild(d);
+      setTimeout(function (x) { return function () { x.remove(); }; }(d), 3200);
+    }
+  }
+
+  function openTicket(r, again) {
+    $('tTitle').textContent = again ? '이미 받은 쿠폰이에요' : '쿠폰 나왔어요!';
+    $('code').textContent = r.code;
+    $('who').innerHTML = 'WPL 닉네임 <b>' + esc(r.wpl || '') + '</b>' + (r.at ? ' · ' + esc(r.at) + ' 받음' : '');
+    $('copy').textContent = '번호 복사';
+    $('copy').classList.remove('done');
+    $('ov').classList.add('show');
+    if (!again) confetti();
+  }
+
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 999);
+      var done = false; try { done = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); done ? ok() : no();
+    });
+  }
+
+  function dropAnim(cb) {
+    var tks = document.querySelectorAll('#rows .tk');
+    var last = tks[tks.length - 1];
+    if (last) last.classList.add('fall');
+    var tray = $('tray');
+    setTimeout(function () { tray.classList.add('got'); }, 450);
+    setTimeout(function () { tray.classList.add('open'); }, 900);
+    setTimeout(function () { cb(); }, 1250);
+    setTimeout(function () { tray.classList.remove('got', 'open'); }, 2600);
+  }
+
+  var ERR = {
+    bad: 'WPL 닉네임이랑 카톡방 닉네임을 <b>둘 다</b> 적어 주세요.',
+    taken: '이 <b>WPL 닉네임</b>은 이미 쿠폰을 받았어요.<br>본인인데 못 받았다면 오사방 카톡방에 말해 주세요.',
+    closed: '지금은 자판기가 <b>쉬는 중</b>이에요. 카톡방 공지를 기다려 주세요.',
+    soldout: '아쉽게도 쿠폰이 <b>다 떨어졌어요</b>. 다음 이벤트 때 만나요!',
+    busy: '사람이 몰렸어요. <b>잠시 뒤</b> 다시 눌러 주세요.'
+  };
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (st.busy) return;
+    var wpl = $('wpl').value.trim(), kakao = $('kakao').value.trim();
+    if (!wpl || !kakao) { say(ERR.bad, true); (!wpl ? $('wpl') : $('kakao')).focus(); return; }
+    hush();
+    st.busy = true;
+    document.activeElement && document.activeElement.blur();
+    $('form').classList.add('busy');
+    $('machine').classList.add('shake');
+    var t0 = Date.now();
+    API.call({ a: 'claim', wpl: wpl, kakao: kakao, dev: devId() }).then(function (r) {
+      var wait = Math.max(0, 1100 - (Date.now() - t0));
+      setTimeout(function () {
+        $('machine').classList.remove('shake');
+        $('form').classList.remove('busy');
+        st.busy = false;
+        if (r.ok) {
+          mine({ code: r.code, wpl: r.wpl, at: r.at });
+          $('again').style.display = 'block';
+          if (r.again) { openTicket(r, true); return; }
+          dropAnim(function () {
+            if (typeof r.left === 'number') { st.left = r.left; drawStock(); }
+            openTicket(r, false);
+          });
+        } else if (r.err === 'devtaken') {
+          mine({ code: r.code, wpl: r.wpl, at: r.at });
+          $('again').style.display = 'block';
+          say('이 폰으로 이미 받았어요 (WPL 닉네임 <b>' + esc(r.wpl) + '</b>). 받은 번호 다시 보여 드릴게요.', true);
+          setTimeout(function () { openTicket(r, true); }, 900);
+        } else {
+          if (r.err === 'soldout') { st.left = 0; drawStock(); }
+          if (r.err === 'closed') { st.open = false; drawStock(); }
+          say(ERR[r.err] || '잠깐 문제가 생겼어요. 다시 눌러 주세요.', true);
+        }
+      }, wait);
+    }).catch(function () {
+      $('machine').classList.remove('shake');
+      $('form').classList.remove('busy');
+      st.busy = false;
+      say('연결이 잠깐 끊겼어요. <b>다시 눌러</b> 주세요.', true);
+    });
+  });
+
+  $('again').addEventListener('click', function () { var m = mine(); if (m) openTicket(m, true); });
+  $('close').addEventListener('click', function () { $('ov').classList.remove('show'); });
+  $('ov').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('show'); });
+  $('copy').addEventListener('click', function () {
+    var b = this;
+    copyText($('code').textContent).then(function () { b.textContent = '복사됐어요 ✓'; b.classList.add('done'); },
+      function () { b.textContent = '번호를 꾹 눌러 복사'; });
+  });
+  $('wpl').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('kakao').focus(); } });
+
+  var m = mine();
+  if (m) { $('again').style.display = 'block'; $('wpl').value = m.wpl || ''; }
+  if (API.demo) {
+    $('demo').style.display = 'block';
+    $('demo').addEventListener('click', function () { if (confirm('시험판을 처음 상태로 돌릴까요?')) { API.demoReset(); location.reload(); } });
+  }
+  drawStock();
+  refresh();
+  setInterval(function () { if (!st.busy && !document.hidden) refresh(); }, 20000);
+})();
+</script>
+</body>
+</html>
