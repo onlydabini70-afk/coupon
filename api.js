@@ -27,12 +27,28 @@ var API = (function () {
         }, 300 + Math.random() * 400);
       });
     }
-    return fetch(URL_, {
+    return once(req, req.a === 'claim' ? 35000 : 20000).catch(function (e) {
+      /* 폰 연결이 중간에 끊기면 한 번 더 (같은 폰·같은 닉네임은 서버가 같은 번호를 돌려줘서 두 장 안 나감) */
+      return new Promise(function (ok) { setTimeout(ok, 800); }).then(function () { return once(req, 35000); });
+    });
+  }
+  /* 응답이 안 오면 끝없이 '덜컹덜컹'에 멈추지 않게 시간 제한 (서버는 몰릴 때 최대 25초 줄 섬) */
+  function once(req, ms) {
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer;
+    var f = fetch(URL_, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(req),
-      redirect: 'follow'
+      redirect: 'follow',
+      cache: 'no-store',
+      signal: ctl ? ctl.signal : undefined
     }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+    var t = new Promise(function (_, no) {
+      timer = setTimeout(function () { try { ctl && ctl.abort(); } catch (e) {} no(new Error('timeout')); }, ms);
+    });
+    return Promise.race([f, t]).then(function (v) { clearTimeout(timer); return v; },
+      function (e) { clearTimeout(timer); throw e; });
   }
   function demoReset() { try { localStorage.removeItem(DKEY); localStorage.removeItem('ohc_mine'); } catch (e) {} }
   return { call: call, demo: demo, demoReset: demoReset };
