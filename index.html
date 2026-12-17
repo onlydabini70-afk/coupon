@@ -2,8 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>오사방 WPL 쿠폰 자판기</title>
+<meta name="claude:search" content="오사방 카톡방 멤버가 WPL 닉네임과 카톡방 닉네임을 적고 버튼을 눌러 WPL 쿠폰 번호를 한 장씩 받아 가는 자판기 페이지. 오버레이 사냥꾼 로고 색(하늘색 줄무늬, 주황, 검정 테두리)의 만화풍 자판기 그림, 남은 쿠폰 수 전광판, 뽑기 애니메이션, 쿠폰 티켓 창과 복사 버튼이 있다. 쿠폰 이벤트, 경품 뽑기, 코드 나눠주기 페이지.">
 <meta name="description" content="한 사람당 한 장! 버튼 누르고 WPL 쿠폰 받아 가세요">
 <meta property="og:type" content="website">
 <meta property="og:title" content="오사방 WPL 쿠폰 자판기">
@@ -16,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
   --ink:#151515; --cream:#FFF3DC; --sky:#7EC3E6; --sky2:#B9E0F3; --skyd:#3E8FC2;
@@ -430,12 +431,17 @@ body{
   if (m) { $('again').style.display = 'block'; $('wpl').value = m.wpl || ''; }
   if (API.demo) {
     $('demo').style.display = 'block';
-    $('demo').addEventListener('click', function () { if (confirm('시험판을 처음 상태로 돌릴까요?')) { API.demoReset(); location.reload(); } });
+    var armed = false;
+    $('demo').addEventListener('click', function () {
+      if (!armed) { armed = true; this.innerHTML = '한 번 더 누르면 시험판 <b>처음으로</b>'; return; }
+      API.demoReset(); location.reload();
+    });
   }
   drawStock();
   refresh();
   setInterval(function () { if (!st.busy && !document.hidden) refresh(); }, 20000);
 })();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
